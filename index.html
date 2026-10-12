@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GRCHub is the gamified GRC platform that takes you from beginner to GRC Master in 24 weeks — practitioner-written lessons, story-mode labs, checkpoint quizzes, mini-games, badges and six verifiable certificates. €49.99/month, cancel any time."
+    />
+    <title>GRCHub — Gamified GRC learning: from beginner to GRC Master in 24 weeks</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B1E3D'/%3E%3Cpath d='M32 14l14 6v12c0 9.4-6 17.6-14 20-8-2.4-14-10.6-14-20V20l14-6z' fill='%23FF7A18'/%3E%3Cpath d='M26 32l4.5 4.5L39 27' stroke='%230B1E3D' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+    <!-- SEO / canonical -->
+    <link rel="canonical" href="https://grchub.io/" />
+    <meta name="theme-color" content="#071634" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GRCHub" />
+    <meta property="og:url" content="https://grchub.io/" />
+    <meta property="og:title" content="GRCHub — Gamified GRC learning: from beginner to GRC Master in 24 weeks" />
+    <meta
+      property="og:description"
+      content="Learn Governance, Risk & Compliance by doing it: story-mode labs, checkpoint quizzes, mini-games, badges and six verifiable certificates. No signup needed to try a mission."
+    />
+    <meta property="og:image" content="https://grchub.io/icons/icon-512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="GRCHub — orange shield with a check mark on a navy background" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GRCHub — Gamified GRC learning: from beginner to GRC Master in 24 weeks" />
+    <meta
+      name="twitter:description"
+      content="Lessons, story-mode labs, mini-games, badges and certificates — a 24-week path from GRC beginner to GRC Master. Try a mission with no signup."
+    />
+    <meta name="twitter:image" content="https://grchub.io/icons/icon-512.png" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "GRCHub",
+            "alternateName": "GRCHub — Gamified GRC Learning",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "browserRequirements": "Requires JavaScript",
+            "url": "https://grchub.io/",
+            "image": "https://grchub.io/icons/icon-512.png",
+            "logo": "https://grchub.io/icons/icon-512.png",
+            "description": "Gamified Governance, Risk & Compliance learning platform: practitioner-written lessons, story-mode labs, checkpoint quizzes, mini-games, badges and six verifiable certificates across a 24-week programme.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://grchub.io/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "name": "GRCHub Monthly",
+              "price": "49.99",
+              "priceCurrency": "EUR",
+              "priceSpecification": {
+                "@type": "UnitPriceSpecification",
+                "price": "49.99",
+                "priceCurrency": "EUR",
+                "billingDuration": "P1M"
+              },
+              "availability": "https://schema.org/InStock",
+              "url": "https://grchub.io/#/signup"
+            }
+          },
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://grchub.io/#organization",
+            "name": "GRCHub",
+            "url": "https://grchub.io/",
+            "logo": "https://grchub.io/icons/icon-512.png",
+            "email": "support@grchub.io",
+            "description": "GRCHub builds gamified learning experiences for Governance, Risk & Compliance professionals.",
+            "areaServed": "Worldwide",
+            "knowsAbout": [
+              "Governance",
+              "Risk management",
+              "Compliance",
+              "ISO/IEC 27001",
+              "NIST CSF",
+              "SOC 2",
+              "GDPR",
+              "NIS2",
+              "DORA",
+              "EU AI Act"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Theme bootstrap: apply the persisted theme before first paint to avoid a flash -->
+    <script>
+      (function () {
+        try {
+          var p = JSON.parse(localStorage.getItem("grchub.prefs.v1") || "{}");
+          if (p && p.theme === "dark") {
+            document.documentElement.classList.add("dark");
+            document.documentElement.style.colorScheme = "dark";
+          }
+        } catch (e) {
+          /* ignore */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

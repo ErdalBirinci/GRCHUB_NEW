@@ -1,0 +1,29 @@
+/* ============================================================
+   Placement test — view-scoped styles.
+   Imported only from views/Placement.tsx (index.css untouched).
+   Decorative helpers only: everything structural stays in Tailwind.
+   ============================================================ */
+
+/* Soft radial glow orbs for the brand panels. Colours use rgba
+   literals on a navy base, so they read the same in light + dark. */
+.placement-orb {
+  border-radius: 9999px;
+  filter: blur(72px);
+  pointer-events: none;
+}
+.placement-orb--flame {
+  background: radial-gradient(circle, rgba(255, 122, 24, 0.55) 0%, transparent 65%);
+}
+.placement-orb--sky {
+  background: radial-gradient(circle, rgba(47, 155, 255, 0.45) 0%, transparent 65%);
+}
+
+/* Big score figure on the result hero — white fading to flame-200.
+   The hero panel is always navy, so this is theme-independent. */
+.placement-score {
+  background: linear-gradient(135deg, #ffffff 35%, #ffd3ab 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}

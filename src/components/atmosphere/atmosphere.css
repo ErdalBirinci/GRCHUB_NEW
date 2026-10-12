@@ -1,0 +1,104 @@
+/* ============================================================
+   Aurora — ambient background layer
+   ------------------------------------------------------------
+   Imported by src/components/atmosphere/Aurora.tsx only.
+
+   The layer is a stack of radial-gradient blobs that drift on
+   `transform` only (no `filter: blur()` per frame — the soft edges
+   come from the gradients themselves), plus a dot grid, an edge
+   vignette and a touch of grain. Theme-aware via `.dark`, and the
+   global `prefers-reduced-motion` rule in index.css collapses the
+   drift animations to a static end-state (they use no fill-mode, so
+   the blobs simply rest at their positioned place).
+
+   The `aurora-drift-*` keyframes and grc-* helpers live in
+   index.css (appended "Atmosphere & interactive polish" section).
+   ============================================================ */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0; /* behind all positioned content (content sits at z >= 10) */
+  pointer-events: none; /* never intercepts clicks */
+  overflow: hidden;
+  opacity: 0.5; /* light — soft wash, keeps text readable */
+  transition: opacity 0.4s ease;
+}
+
+/* Positioned AFTER `.aurora` so it wins at equal specificity. */
+.aurora--absolute {
+  position: absolute;
+}
+
+.aurora--landing {
+  opacity: 0.62; /* richer wash for the hero band */
+}
+
+.dark .aurora {
+  opacity: 0.82; /* luminous on the deep-navy canvas */
+}
+.dark .aurora--landing {
+  opacity: 0.96;
+}
+
+/* ---- blobs ---- */
+.aurora__blob {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+.aurora__b1 {
+  animation: aurora-drift-1 26s ease-in-out infinite;
+}
+.aurora__b2 {
+  animation: aurora-drift-2 31s ease-in-out infinite;
+}
+.aurora__b3 {
+  animation: aurora-drift-3 24s ease-in-out infinite;
+}
+.aurora__b4 {
+  animation: aurora-drift-4 34s ease-in-out infinite;
+}
+.aurora__b5 {
+  animation: aurora-drift-5 29s ease-in-out -6s infinite;
+}
+
+/* dot grid, faded toward the bottom/edges so it never fights content */
+.aurora__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(120% 120% at 50% 0%, #000 20%, transparent 74%);
+  mask-image: radial-gradient(120% 120% at 50% 0%, #000 20%, transparent 74%);
+}
+
+/* depth at the edges */
+.aurora__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    125% 125% at 50% -10%,
+    transparent 42%,
+    rgba(4, 13, 31, 0.1) 100%
+  );
+}
+.dark .aurora__vignette {
+  background: radial-gradient(
+    125% 125% at 50% -10%,
+    transparent 38%,
+    rgba(2, 6, 18, 0.5) 100%
+  );
+}
+
+/* grain — kills gradient banding, almost invisible */
+.aurora__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.5'/></svg>");
+  background-size: 120px 120px;
+}
+.dark .aurora__grain {
+  opacity: 0.06;
+}

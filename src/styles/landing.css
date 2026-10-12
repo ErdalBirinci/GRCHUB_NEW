@@ -1,0 +1,269 @@
+/* ============================================================
+   Landing page — page-scoped styles.
+   Imported by src/views/Landing.tsx only; never touches index.css.
+
+   Everything on the landing page that MUST be visible (hero copy,
+   hero visual, section headings) is animated with plain CSS rather
+   than JS-driven motion, because the document timeline always
+   reaches the end state:
+
+   - prefers-reduced-motion collapses duration/delay to ~0 (see the
+     global rule in index.css) → the final keyframe applies at once;
+   - headless / virtual-time captures advance CSS animations but not
+     rAF-driven JS animation loops;
+   - background tabs and prints still finish the animation.
+
+   The `both` fill mode means the resting state is always the final
+   keyframe: opacity 1, no transform.
+   ============================================================ */
+
+@keyframes l-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.l-rise {
+  animation-name: l-rise;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+/* Staggered entrance delays — declared after .l-rise so the
+   longhand delay wins over the shorthand-free base rule. */
+.l-d1 { animation-delay: 0.05s; }
+.l-d2 { animation-delay: 0.12s; }
+.l-d3 { animation-delay: 0.19s; }
+.l-d4 { animation-delay: 0.27s; }
+.l-d5 { animation-delay: 0.36s; }
+
+/* Marker swipe under "GRC Master" — base width is the final width,
+   so the highlight is visible even if the animation never runs. */
+@keyframes l-underline {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+.l-underline {
+  width: 100%;
+  animation-name: l-underline;
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* ============================================================
+   Mission demo frame ("Try a chapter right here")
+   ------------------------------------------------------------
+   StoryMission + its scenes drive entrance animations with motion
+   (JS/rAF timelines). In environments where that loop never
+   advances — headless virtual-time captures, some reduced-motion
+   runs — the inline `opacity: 0` stays put and the briefing hook
+   and chapter scenes would render invisible. Inside this frame
+   only, pin the final state so the mission always renders: the
+   fades/slides are decorative, never load-bearing.
+   ============================================================ */
+/* Mission content sits on light `Card` surfaces that normally
+   inherit the page's ink colour; inside this dark section they
+   would inherit white instead and wash out. Restore the design
+   token here — the dark surfaces inside the mission (briefing
+   header, chips) set their own text colours explicitly, and the
+   token flips with the dark theme. */
+.mission-embed {
+  color: var(--color-ink);
+}
+
+.mission-embed [style*="opacity"] {
+  opacity: 1 !important;
+}
+.mission-embed [style*="transform"] {
+  transform: none !important;
+}
+
+/* ============================================================
+   Landing depth — hero ring, glass chips, sparkles, level map
+   ============================================================ */
+
+/* slow-turning conic ring behind the hero dashboard — pure decor,
+   sits under the mock card and above the aurora */
+.lv-ring {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 118%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 122, 24, 0) 0deg,
+    rgba(255, 122, 24, 0.5) 40deg,
+    rgba(124, 92, 255, 0.42) 150deg,
+    rgba(47, 155, 255, 0.32) 240deg,
+    rgba(255, 122, 24, 0) 360deg
+  );
+  mask: radial-gradient(circle, transparent 58%, #000 60.5%, #000 63%, transparent 64.5%);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60.5%, #000 63%, transparent 64.5%);
+  animation: lv-rotate 26s linear infinite;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+@keyframes lv-rotate {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* tiny twinkling dots that drift around the hero mock */
+.lv-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffd9b0 0%, rgba(255, 122, 24, 0.9) 45%, transparent 70%);
+  animation: lv-twinkle 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes lv-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.7) translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15) translateY(-6px);
+  }
+}
+
+/* glass chip floating over the hero mock (badges, checkpoints) */
+.lv-chip {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 20px;
+  padding: 10px 14px 10px 10px;
+  background: rgba(11, 30, 61, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 48px -24px rgba(3, 10, 26, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* the six-level map strip above the journey cards */
+.lv-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  padding: 26px 8px 8px;
+}
+
+.lv-map::before {
+  content: "";
+  position: absolute;
+  left: 8.33%;
+  right: 8.33%;
+  top: 44px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, rgba(11, 30, 61, 0.18), rgba(11, 30, 61, 0.18));
+}
+
+.lv-map__node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.lv-map__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid rgba(11, 30, 61, 0.14);
+  color: var(--color-ink-mute, #6b7a99);
+  font-weight: 800;
+  font-size: 13px;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.25, 1),
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.lv-map__node:hover .lv-map__disc {
+  transform: translateY(-4px) scale(1.08);
+  border-color: #ff7a18;
+  color: #ff7a18;
+}
+
+.lv-map__node--key .lv-map__disc {
+  border-color: rgba(255, 122, 24, 0.55);
+  color: #ff7a18;
+}
+
+.lv-map__node--key::after {
+  content: "";
+  position: absolute;
+  top: -22px;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: #ff7a18;
+  box-shadow: 0 0 0 5px rgba(255, 122, 24, 0.18);
+}
+
+.lv-map__weeks {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-ink-mute, #6b7a99);
+  font-variant-numeric: tabular-nums;
+}
+
+.lv-map__rank {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-flame-600, #c2410c);
+}
+
+@media (max-width: 640px) {
+  .lv-map {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 18px;
+  }
+  .lv-map::before {
+    display: none;
+  }
+}
+
+/* reduced motion respects the global token — kill the decorative loops */
+@media (prefers-reduced-motion: reduce) {
+  .lv-ring,
+  .lv-spark {
+    animation: none;
+  }
+  .lv-map__node:hover .lv-map__disc {
+    transform: none;
+  }
+}

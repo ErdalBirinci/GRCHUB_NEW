@@ -1,0 +1,890 @@
+@import "tailwindcss";
+
+/* ============================================================
+   GRCHub Design System
+   Navy + Orange · Apple-inspired · Playful-but-polished
+   ============================================================ */
+
+@theme {
+  /* ---- Brand: Navy ---- */
+  --color-navy-950: #040d1f;
+  --color-navy-900: #071634;
+  --color-navy-800: #0b1e3d;
+  --color-navy-700: #123059;
+  --color-navy-600: #1b4272;
+  --color-navy-500: #275a95;
+  --color-navy-400: #4b7db8;
+  --color-navy-300: #86a7d0;
+  --color-navy-200: #bccce4;
+  --color-navy-100: #dfe7f3;
+  --color-navy-50: #f0f4fa;
+
+  /* ---- Brand: Orange ---- */
+  --color-flame-700: #d1540a;
+  --color-flame-600: #f26508;
+  --color-flame-500: #ff7a18;
+  --color-flame-400: #ff9436;
+  --color-flame-300: #ffb169;
+  --color-flame-200: #ffd3ab;
+  --color-flame-100: #fff0e2;
+  --color-flame-50: #fff8f2;
+
+  /* ---- Support accents ---- */
+  --color-mint-500: #10b981;
+  --color-mint-400: #34d399;
+  --color-mint-100: #d9f7ec;
+  --color-sky-500: #2f9bff;
+  --color-sky-400: #5eb2ff;
+  --color-sky-100: #e2f0ff;
+  --color-grape-500: #7c5cff;
+  --color-grape-400: #9b85ff;
+  --color-grape-100: #ece8ff;
+  --color-gold-500: #f59e0b;
+  --color-gold-100: #fdf0d5;
+  --color-rose-500: #f4436c;
+  --color-rose-100: #ffe4ea;
+
+  /* ---- Neutrals / surfaces ---- */
+  --color-canvas: #f6f8fc;
+  --color-line: #e4eaf3;
+  --color-ink: #0b1e3d;
+  --color-ink-soft: #4a5b78;
+  --color-ink-mute: #7c8aa3;
+
+  /* ---- Radii ---- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-2xl: 36px;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0 1px 2px rgba(7, 22, 52, 0.05), 0 14px 34px -18px rgba(7, 22, 52, 0.28);
+  --shadow-pop: 0 2px 6px rgba(7, 22, 52, 0.06), 0 26px 60px -24px rgba(7, 22, 52, 0.35);
+  --shadow-glow: 0 10px 30px -10px rgba(255, 122, 24, 0.55);
+  --shadow-navy: 0 30px 70px -30px rgba(7, 22, 52, 0.7);
+
+  /* ---- Type ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ---- Motion ---- */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.011em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.026em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  ::selection {
+    background: var(--color-flame-200);
+    color: var(--color-navy-900);
+  }
+
+  /* Slim, Apple-ish scrollbars */
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 30, 61, 0.18);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 30, 61, 0.32);
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+}
+
+@utility glass-dark {
+  background: rgba(7, 22, 52, 0.78);
+  backdrop-filter: saturate(160%) blur(22px);
+  -webkit-backdrop-filter: saturate(160%) blur(22px);
+}
+
+@utility card {
+  background: #fff;
+  border: 1px solid rgba(11, 30, 61, 0.07);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Grain / dotted backdrop used behind hero + admin */
+@utility dotgrid {
+  background-image: radial-gradient(rgba(11, 30, 61, 0.13) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes grc-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes grc-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes grc-shimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes grc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grc-pop {
+  0% {
+    transform: scale(0.72);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes grc-rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes grc-xp {
+  0% {
+    transform: translateY(6px) scale(0.9);
+    opacity: 0;
+  }
+  25% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-34px) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-float {
+  animation: grc-float 5.5s ease-in-out infinite;
+}
+.animate-pop {
+  animation: grc-pop 0.45s var(--ease-spring) both;
+}
+.animate-rise {
+  animation: grc-rise 0.5s var(--ease-spring) both;
+}
+.animate-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: grc-shimmer 1.8s linear infinite;
+}
+
+/* Wrong-answer shake — toggle .shake-a / .shake-b to restart */
+@keyframes grc-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+.shake-a,
+.shake-b {
+  animation: grc-shake 0.34s ease;
+}
+
+.stagger > * {
+  animation: grc-rise 0.5s var(--ease-spring) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.07s; }
+.stagger > *:nth-child(3) { animation-delay: 0.12s; }
+.stagger > *:nth-child(4) { animation-delay: 0.17s; }
+.stagger > *:nth-child(5) { animation-delay: 0.22s; }
+.stagger > *:nth-child(6) { animation-delay: 0.27s; }
+.stagger > *:nth-child(7) { animation-delay: 0.32s; }
+.stagger > *:nth-child(8) { animation-delay: 0.37s; }
+
+/* ============================================================
+   Reveal — content that animates in on mount. Deliberately a
+   CSS animation (not JS whileInView): it always runs, so lesson
+   sections are never left invisible in background tabs, prints
+   or headless captures where IntersectionObserver never fires.
+   ============================================================ */
+
+.reveal {
+  animation: reveal-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   Motion accessibility — finish entrances immediately rather
+   than removing them, so nothing is left invisible.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   Game feel — mission feedback
+   ============================================================ */
+
+/* Screen-edge flash when the player loses a heart (mounted fresh
+   each time via a changing key, so the animation always replays). */
+@keyframes grc-edge-pulse {
+  0% {
+    box-shadow: inset 0 0 0 0 rgba(244, 67, 108, 0);
+  }
+  22% {
+    box-shadow: inset 0 0 110px 26px rgba(244, 67, 108, 0.42);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 rgba(244, 67, 108, 0);
+  }
+}
+.edge-pulse {
+  animation: grc-edge-pulse 0.7s ease-out both;
+}
+
+/* Floating "+15" score popup (uses the shared grc-xp keyframes) */
+.float-points {
+  animation: grc-xp 1.05s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* ============================================================
+   Accessibility — visible focus + skeleton loaders
+   ============================================================ */
+
+:focus-visible {
+  outline: 2.5px solid var(--color-flame-500);
+  outline-offset: 2px;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-navy-100);
+  border-radius: var(--radius-sm);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 45%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  animation: grc-shimmer 1.6s linear infinite;
+}
+
+/* ============================================================
+   Dark theme
+   ------------------------------------------------------------
+   Semantic tokens flip under `.dark` (canvas, ink, line, the
+   light navy tray and the pastel chips), while dual-purpose
+   palette entries — navy-100 is both a tray here and hero text
+   there — are remapped per utility below.
+   ============================================================ */
+
+.dark {
+  color-scheme: dark;
+
+  --color-canvas: #050e22;
+  --color-line: #1d3a68;
+  --color-ink: #e7edf8;
+  --color-ink-soft: #aebdd6;
+  --color-ink-mute: #8497b7;
+
+  /* light trays become dark trays (covers /50–/70 and hover: variants too) */
+  --color-navy-50: #14305c;
+
+  /* pastel chip surfaces (never used as text colors) */
+  --color-flame-50: #3a1e05;
+  --color-flame-100: #4a2607;
+  --color-mint-100: #0a3d2d;
+  --color-sky-100: #0d3557;
+  --color-grape-100: #2b2361;
+  --color-gold-100: #453205;
+  --color-rose-100: #4a1226;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 14px 34px -18px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 2px 6px rgba(0, 0, 0, 0.5), 0 26px 60px -24px rgba(0, 0, 0, 0.8);
+}
+
+/* white surfaces */
+.dark .bg-white {
+  background-color: #0e2146;
+}
+.dark .bg-white\/70 {
+  background-color: rgb(14 33 70 / 0.78);
+}
+.dark .hover\:bg-white:hover {
+  background-color: #0e2146;
+}
+.dark .focus\:bg-white:focus {
+  background-color: #0e2146;
+}
+.dark .card {
+  background: #0e2146;
+  border-color: rgb(255 255 255 / 0.08);
+}
+.dark .glass {
+  background: rgb(14 33 70 / 0.78);
+}
+.dark .from-white {
+  --tw-gradient-from: #0e2146 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(14 33 70 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-between);
+}
+.dark .dotgrid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.15) 1px, transparent 1px);
+}
+
+/* navy-100/200/300 are dual-purpose (hero text) → remap per utility */
+.dark .bg-navy-100,
+.dark .hover\:bg-navy-100:hover {
+  background-color: #1b4272;
+}
+.dark .bg-navy-200 {
+  background-color: #2d5186;
+}
+.dark .bg-navy-300 {
+  background-color: #2d5186;
+}
+.dark .border-navy-100,
+.dark .hover\:border-navy-100:hover {
+  border-color: #21437a;
+}
+.dark .border-navy-200,
+.dark .hover\:border-navy-200:hover,
+.dark .hover\:border-navy-300:hover {
+  border-color: #2d5186;
+}
+.dark .divide-\[\#e4eaf3\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1d3a68;
+}
+
+/* dark-surface text: navy headings/labels flip to a light tint */
+.dark .text-navy-500,
+.dark .text-navy-600,
+.dark .text-navy-700,
+.dark .text-navy-800,
+.dark .text-navy-900 {
+  color: #c3d2ea;
+}
+.dark .text-grape-500 {
+  color: #a492ff;
+}
+.dark .text-flame-600 {
+  color: #ff8c3a;
+}
+.dark .text-flame-700 {
+  color: #ffa457;
+}
+.dark .text-rose-500 {
+  color: #ff7d97;
+}
+
+/* literal accent text used on the pastel chips */
+.dark .text-\[\#066c4e\],
+.dark .text-\[\#07805c\] {
+  color: #5fe0b8;
+}
+.dark .text-\[\#b0173c\] {
+  color: #ff8ea6;
+}
+.dark .text-\[\#8a5a00\] {
+  color: #ffd27a;
+}
+
+/* certificates stay printable paper */
+.dark .print-sheet {
+  background: #ffffff;
+  border-color: #e4eaf3;
+  color: #0b1e3d;
+}
+.dark .print-sheet .text-navy-600,
+.dark .print-sheet .text-navy-700,
+.dark .print-sheet .text-navy-800,
+.dark .print-sheet .text-navy-900 {
+  color: #0b1e3d;
+}
+.dark .print-sheet .skeleton {
+  background: #dfe7f3;
+}
+
+/* ============================================================
+   Print — certificates
+   ============================================================ */
+
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  /* Scroll-reveal sections (Motion whileInView) never trigger the
+     IntersectionObserver when printing — force them visible. */
+  .reveal,
+  article section {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+  }
+}
+
+/* ============================================================
+   App shell — skip link, mobile bottom tab bar, safe areas
+   (additive block appended for AppShell.tsx)
+   ============================================================ */
+
+/* Skip-to-content: parked off-screen until it receives focus. */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  background: var(--color-flame-500);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: var(--shadow-pop);
+  transition: top 0.18s var(--ease-spring);
+}
+.skip-link:focus-visible,
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid var(--color-navy-800);
+  outline-offset: 2px;
+}
+
+/* The skip target receives programmatic focus — no ring needed there. */
+#main:focus,
+#main:focus-visible {
+  outline: none;
+}
+
+/* Fixed bottom tab bar: keep clear of the iOS home indicator. */
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  box-shadow: 0 -16px 36px -26px rgba(7, 22, 52, 0.65);
+  /* momentum scrolling never leaves the bar mid-pixel */
+  transform: translateZ(0);
+}
+.bottom-nav ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* Main content gets room for the bottom bar (bar ≈ 3.5rem + safe area). */
+@media (max-width: 1023px) {
+  .shell-main {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Shell chrome has no business on printed certificates. */
+@media print {
+  .skip-link,
+  .bottom-nav {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Atmosphere & interactive polish
+   ------------------------------------------------------------
+   Additive keyframes + utilities that power the Aurora ambient
+   layer (see components/atmosphere/atmosphere.css), the level-ring
+   glow, count-ups, the button shimmer sweep, flame flicker, gem
+   pulse and floating motes. Every animation here is transform /
+   opacity / background-position only so it stays GPU-friendly, and
+   the global prefers-reduced-motion rule above collapses each one
+   to its static end-state. Nothing touches layout and no new
+   !important is introduced (the only !important in the file is the
+   pre-existing reduced-motion override, left unchanged).
+   ============================================================ */
+
+/* ---- Aurora drift (referenced by atmosphere.css) ---- */
+@keyframes aurora-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5vw, 4vh, 0) scale(1.1);
+  }
+}
+@keyframes aurora-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4vw, 5vh, 0) scale(1.08);
+  }
+}
+@keyframes aurora-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, -4vh, 0) scale(1.12);
+  }
+}
+@keyframes aurora-drift-4 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-5vw, -5vh, 0) scale(0.95);
+  }
+}
+@keyframes aurora-drift-5 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3vw, 3vh, 0) scale(1.15);
+  }
+}
+
+/* ---- Diagonal light sweep (button shimmer + progress sheen) ---- */
+@keyframes grc-shine {
+  0% {
+    transform: translateX(0) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(320%) skewX(-12deg);
+  }
+}
+
+/* Overlay element for a shimmer sweep on the hero "Continue" button.
+   Drop a `<span className="btn-shimmer" aria-hidden />` inside a
+   `relative overflow-hidden` Button. */
+.btn-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+.btn-shimmer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 38%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: grc-shine 2.8s ease-in-out infinite;
+}
+
+/* ---- Flame flicker (streak pill) ---- */
+@keyframes grc-flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.14) rotate(-4deg);
+    opacity: 0.92;
+  }
+  55% {
+    transform: scale(0.98) rotate(3deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.1) rotate(-2deg);
+    opacity: 0.96;
+  }
+}
+.flame-flicker {
+  display: inline-flex;
+  transform-origin: 50% 70%;
+  animation: grc-flicker 1.7s ease-in-out infinite;
+}
+
+/* ---- Level ring conic glow (rotating coloured halo) ---- */
+@keyframes grc-ring-conic {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.level-ring-glow {
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    #ff7a18,
+    #f59e0b,
+    #10b981,
+    #2f9bff,
+    #7c5cff,
+    #ff7a18
+  );
+  opacity: 0.5;
+  filter: blur(9px);
+  animation: grc-ring-conic 9s linear infinite;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(
+    closest-side,
+    transparent 62%,
+    #000 70%,
+    #000 82%,
+    transparent 92%
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent 62%,
+    #000 70%,
+    #000 82%,
+    transparent 92%
+  );
+}
+
+/* ---- Gem / lock pulse ring (current level on the 24-week map) ---- */
+@keyframes grc-gem-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 24, 0.55);
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 13px rgba(255, 122, 24, 0);
+    opacity: 0;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 122, 24, 0);
+    opacity: 0;
+  }
+}
+.gem-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  animation: grc-gem-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ---- Floating motes (hero ambience) ---- */
+@keyframes grc-mote {
+  0% {
+    transform: translateY(0) scale(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-26px) scale(1.05);
+    opacity: 0;
+  }
+}
+.mote {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: grc-mote 5.5s ease-in-out infinite;
+}
+
+/* ---- Progress fill sheen (uses the existing .progress-sheen hook) ---- */
+.progress-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.progress-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -45%;
+  width: 42%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  animation: grc-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ---- Gradient text (hero headline accent) ---- */
+.gradient-text-flame {
+  background-image: linear-gradient(100deg, #ffb169, #ff7a18 48%, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Count-ups use Tailwind's built-in `tabular-nums` utility for stable
+   figure width, so no helper is needed here. */

@@ -1,0 +1,108 @@
+/* GRCHub mascot — "Sage", the compliance owl.
+   Pure SVG so it scales, themes and animates with zero asset weight. */
+
+.mascot {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* body float + subtle lean */
+.mascot .m-body {
+  transform-origin: 50% 90%;
+  animation: mascot-float 4.2s ease-in-out infinite;
+}
+.mascot .m-head {
+  transform-origin: 50% 100%;
+  animation: mascot-bob 6s ease-in-out infinite;
+}
+
+/* eyes: blink every few seconds via scaleY on the lid group */
+.mascot .m-eyes {
+  transform-origin: center;
+  animation: mascot-blink 5.4s ease-in-out infinite;
+}
+
+/* mood: cheer — wing raise + quick bounce */
+.mascot[data-mood="cheer"] .m-wing-l,
+.mascot[data-mood="cheer"] .m-wing-r {
+  animation: mascot-flap 0.5s ease-in-out 3;
+}
+.mascot[data-mood="cheer"] .m-body {
+  animation: mascot-hop 0.55s ease-in-out 2;
+}
+
+/* mood: think — slow lean + brow lift */
+.mascot[data-mood="think"] .m-body {
+  animation: mascot-think 3.4s ease-in-out infinite;
+}
+.mascot[data-mood="think"] .m-feather {
+  animation: mascot-sparkle 1.6s ease-in-out infinite;
+}
+
+/* mood: talk — beak opens/closes while "talking" */
+.mascot[data-mood="talk"] .m-beak {
+  transform-origin: center;
+  animation: mascot-talk 0.32s ease-in-out infinite;
+}
+
+/* mood: sad — droop + slow sway */
+.mascot[data-mood="sad"] .m-body {
+  animation: mascot-droop 3.8s ease-in-out infinite;
+}
+
+/* thought sparkles + XP motes */
+.mascot .m-mote {
+  animation: mascot-mote 2.6s ease-in-out infinite;
+}
+
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(-0.6deg); }
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(1.6deg) translateY(-1px); }
+  60% { transform: rotate(-1.2deg) translateY(0.5px); }
+}
+@keyframes mascot-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.08); }
+}
+@keyframes mascot-flap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-16deg); }
+}
+@keyframes mascot-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35% { transform: translateY(-10px) scale(0.97, 1.05); }
+  60% { transform: translateY(0) scale(1.04, 0.96); }
+}
+@keyframes mascot-think {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3.5deg) translateX(2px); }
+}
+@keyframes mascot-droop {
+  0%, 100% { transform: translateY(2px) rotate(0deg); }
+  50% { transform: translateY(4px) rotate(-2deg); }
+}
+@keyframes mascot-talk {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1); }
+}
+@keyframes mascot-sparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes mascot-mote {
+  0% { opacity: 0; transform: translateY(4px) scale(0.7); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot [class*="m-"] {
+    animation: none !important;
+  }
+}

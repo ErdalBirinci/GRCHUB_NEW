@@ -1,0 +1,545 @@
+/* ============================================================
+   GRCHub mini-game engine — core "game feel"
+   ------------------------------------------------------------
+   Everything the 12 arcade mini-games need to play like real
+   games instead of text exercises: screen shock, boss-round
+   atmosphere, the combo meter, slam-in round banners, drag &
+   drop lift/magnetism and score popups.
+
+   Plain CSS only — no @apply / @theme / @layer — so it can be
+   imported straight from a component without touching the
+   Tailwind entry point (src/index.css). Design tokens
+   (--color-flame-500, --shadow-pop, …) come from the @theme
+   block there and are already global CSS variables.
+
+   Every animation here is transform / opacity / box-shadow only,
+   and the prefers-reduced-motion block at the bottom neutralises
+   the ones that move the viewport or pulse hard.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Screen shock — combo ×3, boss round, victory, a miss
+   ------------------------------------------------------------ */
+
+@keyframes grc-shock-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(-8px, 3px, 0) rotate(-0.22deg);
+  }
+  26% {
+    transform: translate3d(7px, -3px, 0) rotate(0.2deg);
+  }
+  42% {
+    transform: translate3d(-5px, 2px, 0) rotate(-0.12deg);
+  }
+  58% {
+    transform: translate3d(4px, -2px, 0);
+  }
+  76% {
+    transform: translate3d(-2px, 1px, 0);
+  }
+}
+
+/* The host is the gameplay frame, not the page, so a shake never
+   moves the app chrome around under the player. */
+.gshock-host {
+  will-change: transform;
+}
+.gshock-shake {
+  animation: grc-shock-shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes grc-shock-flash {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Full-bleed edge flash. Mounted with a fresh key so it replays. */
+.gshock {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  animation: grc-shock-flash 0.52s ease-out both;
+}
+.gshock--flame {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    rgba(255, 122, 24, 0) 42%,
+    rgba(255, 122, 24, 0.34) 100%
+  );
+}
+.gshock--grape {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    rgba(124, 92, 255, 0) 40%,
+    rgba(124, 92, 255, 0.36) 100%
+  );
+}
+.gshock--mint {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    rgba(16, 185, 129, 0) 42%,
+    rgba(16, 185, 129, 0.32) 100%
+  );
+}
+.gshock--rose {
+  background: radial-gradient(
+    130% 100% at 50% 50%,
+    rgba(244, 67, 108, 0) 46%,
+    rgba(244, 67, 108, 0.26) 100%
+  );
+}
+
+/* ------------------------------------------------------------
+   2. Boss round — vignette, banner, danger strip
+   ------------------------------------------------------------ */
+
+.boss-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 90% at 50% 45%,
+    rgba(4, 13, 31, 0) 38%,
+    rgba(4, 13, 31, 0.42) 78%,
+    rgba(4, 13, 31, 0.72) 100%
+  );
+  box-shadow: inset 0 0 0 1px rgba(124, 92, 255, 0.35),
+    inset 0 0 60px -20px rgba(124, 92, 255, 0.55);
+}
+
+/* The "Gem danger strip" — a pulsing hazard ribbon under the boss banner. */
+@keyframes grc-boss-strip {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+.boss-strip {
+  height: 4px;
+  border-radius: 999px;
+  background-image: linear-gradient(
+    90deg,
+    #7c5cff,
+    #ff7a18,
+    #f59e0b,
+    #f4436c,
+    #7c5cff
+  );
+  background-size: 200% 100%;
+  animation: grc-boss-strip 1.6s linear infinite;
+  box-shadow: 0 0 18px -2px rgba(124, 92, 255, 0.75);
+}
+
+@keyframes grc-boss-banner {
+  0% {
+    transform: translateY(-14px) scale(0.94);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.boss-banner {
+  animation: grc-boss-banner 0.5s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+/* ------------------------------------------------------------
+   3. Combo meter — escalating flame + pulsing bar
+   ------------------------------------------------------------ */
+
+.combo-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.combo-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f9bff, #f59e0b, #ff7a18, #f4436c);
+  background-size: 240% 100%;
+  transition: width 0.32s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1));
+}
+.combo-fill[data-hot="1"] {
+  animation: grc-combo-hot 0.9s ease-in-out infinite;
+}
+@keyframes grc-combo-hot {
+  0%,
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 rgba(255, 122, 24, 0);
+  }
+  50% {
+    filter: brightness(1.35);
+    box-shadow: 0 0 14px 1px rgba(255, 122, 24, 0.75);
+  }
+}
+
+/* The multiplier numeral itself slams when it steps up. */
+@keyframes grc-combo-slam {
+  0% {
+    transform: scale(1.9) rotate(-6deg);
+    opacity: 0.2;
+  }
+  55% {
+    transform: scale(0.94) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+.combo-slam {
+  display: inline-block;
+  animation: grc-combo-slam 0.42s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+/* ------------------------------------------------------------
+   4. Round transitions — "ROUND 2/3" slam-in
+   ------------------------------------------------------------ */
+@keyframes grc-slam-in {
+  0% {
+    transform: translateY(26px) scale(0.72);
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+  58% {
+    transform: translateY(0) scale(1.06);
+    opacity: 1;
+    letter-spacing: -0.01em;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.slam-in {
+  animation: grc-slam-in 0.55s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+@keyframes grc-round-clear {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  45% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.round-clear {
+  animation: grc-round-clear 0.5s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+/* The board of a new round slides in. Deliberately CSS (not a JS
+   animation): it is driven by a remount key, so it replays every
+   round and can never leave the board stuck at opacity 0 when no
+   animation frame is scheduled (hidden tab, print, headless). */
+@keyframes grc-round-in {
+  from {
+    opacity: 0;
+    transform: translateX(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.round-enter {
+  animation: grc-round-in 0.3s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+/* A new question / statement deals in with a flip-slide. */
+@keyframes grc-deal-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) rotate(-1.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+}
+.deal-in {
+  animation: grc-deal-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* An explanation / feedback block opening under a card. */
+@keyframes grc-open-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.open-in {
+  animation: grc-open-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ------------------------------------------------------------
+   5. Drag & drop — lift, magnetic snap, settle
+   ------------------------------------------------------------ */
+
+.gchip {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: transform 0.18s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)),
+    box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+}
+/* the chip being carried */
+.gchip[data-dragging="1"] {
+  z-index: 40;
+  box-shadow: 0 22px 40px -14px rgba(7, 22, 52, 0.55), 0 0 0 3px rgba(255, 122, 24, 0.35);
+  cursor: grabbing;
+}
+/* the chip its slot was lifted from */
+.gchip[data-source="1"] {
+  opacity: 0.32;
+  filter: grayscale(0.35);
+}
+
+.gdrop {
+  transition: transform 0.18s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)),
+    box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+/* a bucket a chip is hovering over */
+.gdrop[data-over="1"] {
+  transform: scale(1.035);
+  box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.45), 0 18px 34px -18px rgba(255, 122, 24, 0.55);
+}
+/* a bucket within the magnetic radius but not yet hit */
+.gdrop[data-near="1"] {
+  transform: scale(1.015);
+  box-shadow: 0 0 0 2px rgba(255, 148, 54, 0.28);
+}
+/* a drop target in the click-select (keyboard) fallback */
+.gdrop[data-armed="1"] {
+  box-shadow: 0 0 0 3px rgba(47, 155, 255, 0.4);
+}
+
+/* the "landed" spring settle after a successful drop */
+@keyframes grc-settle {
+  0% {
+    transform: scale(1.07);
+  }
+  60% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.gsettle {
+  animation: grc-settle 0.34s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+/* ------------------------------------------------------------
+   6. Option cards — flip-in, burn-away
+   ------------------------------------------------------------ */
+
+@keyframes grc-flip-in {
+  0% {
+    transform: rotateX(-72deg) translateY(10px);
+    opacity: 0;
+  }
+  60% {
+    transform: rotateX(8deg) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+.flip-in {
+  transform-origin: 50% 0;
+  animation: grc-flip-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  backface-visibility: hidden;
+}
+
+/* a wrong answer burning away */
+@keyframes grc-burn {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scale(1.04) rotate(-1.2deg);
+    filter: brightness(1.5) saturate(1.6);
+  }
+  100% {
+    transform: scale(0.94) rotate(0.6deg);
+    filter: grayscale(0.8) brightness(0.72);
+    opacity: 0.42;
+  }
+}
+.burn-away {
+  animation: grc-burn 0.5s ease-out both;
+}
+
+/* ------------------------------------------------------------
+   7. Heat-map cells — hover glow + lit path
+   ------------------------------------------------------------ */
+
+@keyframes grc-cell-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55), 0 0 22px 2px rgba(255, 148, 54, 0.55);
+  }
+}
+.cell-glow {
+  animation: grc-cell-glow 1.5s ease-in-out infinite;
+}
+.cell-live {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85), 0 0 26px 2px rgba(255, 122, 24, 0.6);
+  transform: scale(1.04);
+}
+
+/* ------------------------------------------------------------
+   8. Result flare — NEW BEST
+   ------------------------------------------------------------ */
+
+@keyframes grc-flare {
+  0% {
+    transform: scale(0.4) rotate(-8deg);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  50% {
+    transform: scale(1.16) rotate(2deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+.new-best {
+  animation: grc-flare 0.72s var(--ease-spring, cubic-bezier(0.2, 0.9, 0.25, 1)) both;
+}
+
+@keyframes grc-best-sheen {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+.best-sheen {
+  background-image: linear-gradient(
+    100deg,
+    #ffb169 20%,
+    #fff6ec 42%,
+    #ff7a18 58%,
+    #ffb169 80%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: grc-best-sheen 2.4s linear infinite;
+}
+
+/* ------------------------------------------------------------
+   9. Frozen clock (the +10s lifeline)
+   ------------------------------------------------------------ */
+
+@keyframes grc-freeze {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(47, 155, 255, 0.55);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 22px rgba(47, 155, 255, 0);
+  }
+}
+.clock-frozen {
+  animation: grc-freeze 0.7s ease-out both;
+}
+
+/* ------------------------------------------------------------
+   10. Reduced motion — no viewport shake, no hard pulsing.
+   The global rule in src/index.css already collapses durations;
+   this block additionally removes the transforms that would
+   otherwise linger as a static offset.
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .gshock-shake {
+    animation: none;
+    transform: none;
+  }
+  .gshock {
+    display: none;
+  }
+  .combo-fill[data-hot="1"],
+  .cell-glow,
+  .boss-strip {
+    animation: none;
+  }
+  .combo-slam,
+  .slam-in,
+  .round-clear,
+  .round-enter,
+  .deal-in,
+  .open-in,
+  .flip-in,
+  .burn-away,
+  .new-best,
+  .best-sheen,
+  .gsettle,
+  .boss-banner,
+  .clock-frozen {
+    animation: none;
+  }
+  .gchip[data-dragging="1"],
+  .gdrop[data-over="1"],
+  .gdrop[data-near="1"],
+  .cell-live {
+    transform: none;
+  }
+  .combo-fill {
+    transition: none;
+  }
+  .gchip,
+  .gdrop {
+    transition: none;
+  }
+}

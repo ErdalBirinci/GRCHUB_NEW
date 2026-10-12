@@ -1,0 +1,129 @@
+/* ============================================================
+   Credential verification + certificate paper — print & motion
+   Extra styles for src/views/Verify.tsx and src/views/Certificates.tsx
+   (imported from those components; src/index.css stays untouched).
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Verification seal — a small "stamp" pop plus one expanding
+   ring. Reduced-motion users jump straight to the end state.
+   ------------------------------------------------------------ */
+
+.verify-seal {
+  position: relative;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  animation: verify-pop 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+.verify-seal::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 9999px;
+  border: 2px solid rgba(16, 185, 129, 0.55);
+  animation: verify-ring 1.7s ease-out 0.35s both;
+}
+
+@keyframes verify-pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes verify-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+/* Credential IDs are codes — keep them monospaced and airy. */
+.verify-input {
+  letter-spacing: 0.06em;
+}
+
+/* ------------------------------------------------------------
+   Print — verification result only (the hero band, the footer
+   note and every interactive control carry their own classes).
+   ------------------------------------------------------------ */
+
+@media print {
+  .verify-page,
+  .verify-page main {
+    background: #fff !important;
+  }
+  .verify-hero,
+  .verify-foot {
+    display: none !important;
+  }
+  .verify-main {
+    margin-top: 0 !important;
+    padding: 40px 0 0 !important;
+  }
+  .verify-card {
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+}
+
+/* ------------------------------------------------------------
+   Print — certificate paper.
+   The certificate modal in ui.tsx is a `.no-print` overlay, so
+   Certificates.tsx renders a second, print-only copy of the
+   sheet (`.grch-print-cert`) and tags <body> with
+   `printing-cert` while `window.print()` runs. These rules put
+   only that sheet on paper; they never apply on screen.
+   ------------------------------------------------------------ */
+
+.grch-print-cert {
+  display: none;
+  /* it lives inside `.stagger`, whose entrance animation would leave it
+     at opacity 0 if it only becomes visible at print time */
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media print {
+  body.printing-cert,
+  body.printing-cert .min-h-screen {
+    background: #fff !important;
+  }
+
+  /* app chrome: top bar, side rail, mobile drawer */
+  body.printing-cert .min-h-screen > header,
+  body.printing-cert aside,
+  body.printing-cert .min-h-screen > div > div {
+    display: none !important;
+  }
+  body.printing-cert .min-h-screen > div {
+    padding: 0 !important;
+    max-width: none !important;
+    gap: 0 !important;
+  }
+
+  /* the certificates view itself: header, cards, modal overlay */
+  body.printing-cert .stagger > *:not(.grch-print-cert) {
+    display: none !important;
+  }
+
+  body.printing-cert .grch-print-cert {
+    display: block !important;
+    width: 100% !important;
+  }
+}

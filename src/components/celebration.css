@@ -1,0 +1,92 @@
+/* Celebration stage — reward-moment chrome (used by Celebration.tsx).
+   Cinematic but reduced-motion safe. */
+
+/* slow rotating conic glow behind the medal / rank ring */
+.celebrate-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 999px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(255, 122, 24, 0) 0%,
+    rgba(255, 122, 24, 0.85) 22%,
+    rgba(255, 177, 105, 0.15) 45%,
+    rgba(124, 92, 255, 0.7) 70%,
+    rgba(255, 122, 24, 0) 100%
+  );
+  filter: blur(10px);
+  opacity: 0.85;
+  mask: radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 78%);
+  -webkit-mask: radial-gradient(circle, transparent 56%, #000 60%, #000 72%, transparent 78%);
+}
+.celebrate-ring--spin {
+  animation: celebrate-spin 7s linear infinite;
+}
+
+/* light beams from the top */
+.celebrate-rays {
+  position: absolute;
+  inset: -20% -20% 40%;
+  background:
+    conic-gradient(from 200deg at 50% 0%,
+      rgba(255, 122, 24, 0.12) 0deg,
+      transparent 18deg,
+      rgba(255, 209, 171, 0.1) 30deg,
+      transparent 44deg,
+      rgba(124, 92, 255, 0.1) 56deg,
+      transparent 78deg);
+  animation: celebrate-rays 12s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* tiny drifting stars */
+.celebrate-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.75) 1px, transparent 1.4px),
+    radial-gradient(rgba(255, 209, 171, 0.6) 1px, transparent 1.4px),
+    radial-gradient(rgba(124, 92, 255, 0.5) 1px, transparent 1.4px);
+  background-size: 180px 180px, 260px 260px, 340px 340px;
+  background-position: 0 0, 60px 90px, 140px 40px;
+  animation: celebrate-drift 26s linear infinite;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@keyframes celebrate-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes celebrate-rays {
+  from {
+    transform: rotate(-6deg);
+    opacity: 0.75;
+  }
+  to {
+    transform: rotate(8deg);
+    opacity: 1;
+  }
+}
+
+@keyframes celebrate-drift {
+  from {
+    background-position: 0 0, 60px 90px, 140px 40px;
+  }
+  to {
+    background-position: 180px 120px, 320px 370px, 480px 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-ring--spin,
+  .celebrate-rays,
+  .celebrate-stars {
+    animation: none !important;
+  }
+  .celebrate-stars {
+    display: none;
+  }
+}
