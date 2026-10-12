@@ -1,0 +1,33 @@
+{
+  "name": "GRCHub — Gamified GRC Learning",
+  "short_name": "GRCHub",
+  "description": "Learn Governance, Risk & Compliance through lessons, story-mode labs, checkpoint quizzes, mini-games, badges and certificates — from beginner to GRC Master in 24 weeks.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#040d1f",
+  "theme_color": "#071634",
+  "categories": ["education", "business"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
