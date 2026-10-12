@@ -3,7 +3,10 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  /* GitHub Pages serves the app under /GRCHUB_NEW/, so production builds
+     must prefix every asset URL. Dev (and preview) stay at the root. */
+  base: command === "build" ? "/GRCHUB_NEW/" : "/",
   plugins: [
     react(),
     tailwindcss(),
@@ -30,4 +33,4 @@ export default defineConfig({
     port: 5181,
     host: true,
   },
-});
+}));
